@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Photo from './Photo.astro';
+import TourSections from './TourSections.astro';
 import { getImage } from 'astro:assets';
 import { getImg } from '../lib/images';
 import { SITE, url, waLink, type Lang } from '../lib/site';
@@ -23,11 +24,12 @@ const jsonLd = [
     inLanguage: lang,
     touristType: ui.cats[tour.category],
     provider: { '@type': 'TravelAgency', name: SITE.name, url: SITE.url, telephone: SITE.phone, email: SITE.email },
-    itinerary: {
-      '@type': 'ItemList',
-      itemListElement: tour.itinerary.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: `${s.time}: ${s.text}` })),
-    },
-    ...(tour.price ? { offers: { '@type': 'Offer', description: tour.price, url: pageUrl } } : {}),
+    ...(tour.highlights.length
+      ? { itinerary: { '@type': 'ItemList', itemListElement: tour.highlights.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s })) } }
+      : {}),
+    ...(tour.priceUsd
+      ? { offers: { '@type': 'Offer', price: tour.priceUsd, priceCurrency: 'USD', description: `${tour.price} ${ui.perPerson}`, url: pageUrl, availability: 'https://schema.org/InStock' } }
+      : {}),
   },
   {
     '@context': 'https://schema.org',
@@ -48,11 +50,17 @@ const jsonLd = [
         <div class="tour-meta">
           <span class="chip chip--sun">{ui.cats[tour.category]}</span>
           <span class="chip chip--sun">{tour.duration}</span>
-          <span class="chip chip--sun">{ui.level}: {ui.levels[tour.level]}</span>
-          {tour.price && <span class="chip chip--sun">{ui.price}: {tour.price}</span>}
+          {tour.level && <span class="chip chip--sun">{ui.level}: {ui.levels[tour.level]}</span>}
         </div>
         <h1>{tour.title}</h1>
+        {tour.subtitle && <p class="tour-detail__subtitle">{tour.subtitle}</p>}
         <p class="tour-detail__sum" style="font-size:18px">{tour.summary}</p>
+        {(tour.facts.length > 0 || tour.price) && (
+          <dl class="facts">
+            {tour.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+            {tour.price && <div class="facts__price"><dt>{ui.price}</dt><dd>{tour.price} <small>{ui.perPerson}</small></dd></div>}
+          </dl>
+        )}
         <div class="tour-detail__actions">
           <a class="btn btn--ink" href={waLink(ui.waTour(tour.title))} target="_blank" rel="noopener">{ui.book}</a>
         </div>
@@ -60,22 +68,7 @@ const jsonLd = [
     </div>
 
     <div class="tour-cols">
-      <section class="panel panel--wide">
-        <h2>{ui.itinerary}</h2>
-        {tour.itinerary.map((s) => <div class="step"><b>{s.time}</b><span>{s.text}</span></div>)}
-      </section>
-      {tour.includes.length > 0 && (
-        <section class="panel">
-          <h2>{ui.includes}</h2>
-          <ul class="ticks">{tour.includes.map((i) => <li>{i}</li>)}</ul>
-        </section>
-      )}
-      {tour.bring.length > 0 && (
-        <section class="panel">
-          <h2>{ui.bring}</h2>
-          <ul class="ticks">{tour.bring.map((i) => <li>{i}</li>)}</ul>
-        </section>
-      )}
+      <TourSections tour={tour} ui={ui} />
     </div>
     <div style="text-align:center;margin:28px 0 0">
       <a class="btn btn--ink" href={waLink(ui.waTour(tour.title))} target="_blank" rel="noopener">{ui.book}</a>

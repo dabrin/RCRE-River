@@ -45,13 +45,6 @@
   },
   {
     "type": "image",
-    "image": "grupo-selva.jpeg",
-    "alt_es": "Grupo caminando en la selva",
-    "alt_en": "Group hiking in the jungle",
-    "size": "normal"
-  },
-  {
-    "type": "image",
     "image": "playa.jpeg",
     "alt_es": "Playa de Costa Rica",
     "alt_en": "Costa Rican beach",
@@ -69,7 +62,7 @@
     "image": "mariposa.jpeg",
     "alt_es": "Mariposa",
     "alt_en": "Butterfly",
-    "size": "normal"
+    "size": "tall"
   },
   {
     "type": "image",

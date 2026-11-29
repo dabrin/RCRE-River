@@ -1323,3 +1323,249 @@ dialog::backdrop {
     transform: none;
   }
 }
+
+/* ===== Aventuras (tours multi-día) ===== */
+.tour-card {
+  aspect-ratio: auto;
+  min-height: 560px;
+}
+.tour-card__subtitle {
+  font-weight: 500;
+  font-size: 15px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+.tour-card__sum {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tour-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tour-card__price {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.tour-card__price small,
+.facts small {
+  font-weight: 500;
+  font-size: 13px;
+  opacity: 0.8;
+  letter-spacing: 0;
+}
+.tour-detail__subtitle {
+  margin: -2px 0 8px;
+  font-weight: 700;
+  color: var(--teal);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.facts > div {
+  background: var(--soft);
+  border-radius: var(--r-inner);
+  padding: 10px 16px;
+}
+.facts dt {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.facts dd {
+  margin: 0;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.facts .facts__price {
+  background: var(--sun);
+}
+.facts .facts__price dt {
+  color: var(--ink);
+}
+.tsec {
+  margin-top: 18px;
+}
+.tsec h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.tsec p {
+  margin: 0;
+  line-height: 1.45;
+}
+.tour-cols .tsec {
+  margin: 0;
+  background: var(--card);
+  border-radius: var(--r-card);
+  padding: clamp(22px, 3vw, 36px);
+}
+.tour-cols .tsec h4 {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.ticks--x li::before {
+  background-color: #fde8dc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.500 3.500l5 5m0-5l-5 5' fill='none' stroke='%23b23a0a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ===== Nosotros ===== */
+.about__hero {
+  border-radius: var(--r-card);
+  aspect-ratio: 4 / 3;
+  min-height: 260px;
+}
+.about__text p {
+  margin: 0 0 14px;
+}
+.more {
+  color: var(--ink-2);
+}
+.more summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.more[open] summary {
+  display: none;
+}
+.more p {
+  font-size: 18px;
+}
+.h3 {
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.05;
+}
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.member {
+  background: var(--card);
+  border-radius: var(--r-card);
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(120px, 36%) 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.member .photo {
+  border-radius: var(--r-inner);
+  aspect-ratio: 3 / 4;
+}
+.member h4 {
+  margin: 4px 0 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.member__role {
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 14px;
+  margin: 2px 0 10px;
+}
+.member p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+@media (max-width: 560px) {
+  .member {
+    grid-template-columns: 1fr;
+  }
+  .member .photo {
+    aspect-ratio: 4 / 3;
+  }
+}
+.why {
+  margin-top: 56px;
+}
+.why .sub {
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.why .values {
+  margin-top: 20px;
+}
+
+/* ===== Diseña tu aventura ===== */
+.design {
+  background: var(--teal);
+  color: #fff;
+  border-radius: var(--r-block-xl);
+  padding: clamp(28px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 32px;
+  align-items: center;
+}
+.design .h2 {
+  font-size: clamp(38px, 5vw, 64px);
+}
+.design__sub {
+  margin: 12px 0 0;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  color: var(--sun);
+}
+.design p {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+.design .btn {
+  margin-top: 8px;
+}
+.contact__sub + .contact__sub {
+  margin-top: 14px;
+}
+
+.acts {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .acts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tours-grid {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .tours-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 899px) {
+  .tour-card {
+    min-height: 480px;
+  }
+}

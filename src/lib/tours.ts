@@ -8,23 +8,33 @@ export async function getTours(): Promise<TourEntry[]> {
   return all.sort((a, b) => a.data.order - b.data.order);
 }
 
+/** "$2,875 USD" */
+export const formatPrice = (n: number) => `$${n.toLocaleString('en-US')} USD`;
+
 export function localize(entry: TourEntry, lang: Lang) {
   const d = entry.data;
   const L = lang;
   return {
     slug: entry.id,
     title: d[`title_${L}`],
+    subtitle: d[`subtitle_${L}`],
     summary: d[`summary_${L}`],
     duration: d[`duration_${L}`],
+    facts: d.facts.map((f) => ({ label: f[`label_${L}`], value: f.value })),
     level: d.level,
     kind: d.kind,
     category: d.category,
     image: d.image,
-    price: d.price,
+    priceUsd: d.price_usd,
+    price: d.price_usd ? formatPrice(d.price_usd) : undefined,
     featured: d.featured,
-    itinerary: d.itinerary.map((s) => ({ time: s[`time_${L}`], text: s[`text_${L}`] })),
+    highlights: d[`highlights_${L}`],
+    lodging: d[`lodging_${L}`],
+    meals: d[`meals_${L}`],
     includes: d[`includes_${L}`],
+    excludes: d[`excludes_${L}`],
     bring: d[`bring_${L}`],
+    itinerary: d.itinerary.map((s) => ({ time: s[`time_${L}`], text: s[`text_${L}`] })),
   };
 }
 export type LocTour = ReturnType<typeof localize>;

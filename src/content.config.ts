@@ -8,26 +8,41 @@ const step = z.object({
   text_en: z.string(),
 });
 
+const fact = z.object({ label_es: z.string(), label_en: z.string(), value: z.string() });
+
 const tours = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/tours' }),
   schema: z.object({
     title_es: z.string(),
     title_en: z.string(),
+    subtitle_es: z.string().optional(),
+    subtitle_en: z.string().optional(),
     category: z.enum(['hike', 'bike', 'raft', 'camino']),
     kind: z.enum(['day', 'weekend', 'multi']),
     duration_es: z.string(),
     duration_en: z.string(),
-    level: z.number().int().min(1).max(3),
+    /** Datos rápidos: días de aventura, distancia, etc. */
+    facts: z.array(fact).default([]),
+    level: z.number().int().min(1).max(3).optional(),
+    /** Precio por persona en USD */
+    price_usd: z.number().optional(),
     /** Nombre de archivo dentro de src/assets/img/ */
     image: z.string(),
     summary_es: z.string(),
     summary_en: z.string(),
-    itinerary: z.array(step),
+    highlights_es: z.array(z.string()).default([]),
+    highlights_en: z.array(z.string()).default([]),
+    lodging_es: z.string().optional(),
+    lodging_en: z.string().optional(),
+    meals_es: z.string().optional(),
+    meals_en: z.string().optional(),
     includes_es: z.array(z.string()).default([]),
     includes_en: z.array(z.string()).default([]),
+    excludes_es: z.array(z.string()).default([]),
+    excludes_en: z.array(z.string()).default([]),
     bring_es: z.array(z.string()).default([]),
     bring_en: z.array(z.string()).default([]),
-    price: z.string().optional(),
+    itinerary: z.array(step).default([]),
     featured: z.boolean().optional(),
     order: z.number().default(99),
   }),

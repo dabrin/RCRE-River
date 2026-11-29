@@ -100,18 +100,50 @@ const agency = {
 
   <section id="nosotros" class="section reveal">
     <div class="about">
-      <div class="about__photos">
-        <Photo name="rafting-grupo" sizes="(min-width: 900px) 600px, 100vw" widths={[480, 800, 1200]} />
-        <Photo name="kayak" sizes="(min-width: 900px) 300px, 50vw" widths={[320, 640]} />
-        <Photo name="cacao" sizes="(min-width: 900px) 300px, 50vw" widths={[320, 640]} />
+      <Photo class="about__hero" name="fundadores" alt={ui.about.team[0].name + ' & ' + ui.about.team[1].name} sizes="(min-width: 900px) 600px, 100vw" widths={[480, 800, 1200]} />
+      <div class="about__text">
+        <div class="eyebrow">{ui.about.eyebrow}</div>
+        <h2>{ui.about.title}</h2>
+        {ui.about.intro.map((p) => <p>{p}</p>)}
+        <details class="more">
+          <summary>{ui.about.readMore}</summary>
+          {ui.about.more.map((p) => <p>{p}</p>)}
+        </details>
+      </div>
+    </div>
+
+    <h3 class="h3">{ui.about.meet}</h3>
+    <div class="team">
+      {ui.about.team.map((m) => (
+        <article class="member">
+          <Photo name={m.img} alt={m.alt} sizes="(min-width: 900px) 200px, 40vw" widths={[320, 480]} />
+          <div>
+            <h4>{m.name}</h4>
+            <div class="member__role">{m.role}</div>
+            {m.bio.map((p) => <p>{p}</p>)}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="why">
+      <h3 class="h3">{ui.about.whyTitle}</h3>
+      <p class="sub">{ui.about.whyTxt}</p>
+      <div class="values">
+        {ui.about.values.map((v) => <div class="value"><b>{v.h}</b><span>{v.t}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="disena" class="section reveal">
+    <div class="design">
+      <div>
+        <h2 class="h2">{ui.design.title}</h2>
+        <p class="design__sub">{ui.design.sub}</p>
       </div>
       <div>
-        <div class="eyebrow">{ui.aboutEyebrow}</div>
-        <h2>{ui.aboutTitle}</h2>
-        <p>{ui.aboutTxt}</p>
-        <div class="values">
-          {ui.values.map((v) => <div class="value"><b>{v.h}</b><span>{v.t}</span></div>)}
-        </div>
+        {ui.design.txt.map((p) => <p>{p}</p>)}
+        <a class="btn btn--ink" href={waLink(ui.design.wa)} target="_blank" rel="noopener">{ui.design.cta}</a>
       </div>
     </div>
   </section>
@@ -122,7 +154,7 @@ const agency = {
     <div class="contact__box">
       <div>
         <h2>{ui.contactTitle}</h2>
-        <p class="contact__sub">{ui.contactSub}</p>
+        {ui.contactSub.map((p) => <p class="contact__sub">{p}</p>)}
         <div class="contact__links">
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <a href={waLink(ui.waText)} target="_blank" rel="noopener">WhatsApp {SITE.phone}</a>

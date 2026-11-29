@@ -1,0 +1,77 @@
+---
+# Contenido enviado por el cliente. TODO: traducciones al inglés y fotos finales por revisar.
+title_es: "Bike Rides Across Costa Rica"
+title_en: "Bike Rides Across Costa Rica"
+subtitle_es: "Del Caribe al Pacífico"
+subtitle_en: "From the Caribbean to the Pacific"
+category: bike
+kind: multi
+duration_es: "11 días / 10 noches"
+duration_en: "11 days / 10 nights"
+facts:
+  - label_es: "Días de ciclismo"
+    label_en: "Cycling days"
+    value: "7"
+  - label_es: "Distancia"
+    label_en: "Distance"
+    value: "500 km"
+price_usd: 3645
+image: "bici-tour.jpeg"
+summary_es: "Recorre Costa Rica en bicicleta desde el Caribe hasta el Pacífico. Una aventura que combina caminos rurales, bosques tropicales, plantaciones, montañas y paisajes volcánicos, desde las playas de Moín hasta disfrutar de un espectacular atardecer en Playa Hermosa."
+summary_en: "Ride across Costa Rica by bike from the Caribbean to the Pacific. An adventure that combines rural roads, tropical forests, plantations, mountains and volcanic landscapes, from the beaches of Moín to a spectacular sunset at Playa Hermosa."
+order: 3
+highlights_es:
+  - "Travesía en bicicleta del Caribe al Pacífico."
+  - "Recorrido por comunidades rurales y plantaciones tropicales."
+  - "Caminos de grava, rutas de montaña y cruces de ríos."
+  - "Recorrido por los alrededores del lago Arenal con vistas al volcán."
+  - "Día de descanso opcional en La Fortuna."
+  - "Experiencia de rafting opcional en Sarapiquí."
+  - "Aguas termales en Guayabo de Bagaces."
+  - "Atardecer en Playa Hermosa."
+highlights_en:
+  - "Bike crossing from the Caribbean to the Pacific."
+  - "Rides through rural communities and tropical plantations."
+  - "Gravel roads, mountain routes and river crossings."
+  - "A ride around Lake Arenal with views of the volcano."
+  - "Optional rest day in La Fortuna."
+  - "Optional rafting experience in Sarapiquí."
+  - "Hot springs in Guayabo de Bagaces."
+  - "Sunset at Playa Hermosa."
+lodging_es: "Hospedaje en hoteles, pequeños hoteles locales y campamentos, según el itinerario."
+lodging_en: "Lodging in hotels, small local hotels and campsites, depending on the itinerary."
+meals_es: "9 desayunos, 7 almuerzos y 4 cenas."
+meals_en: "9 breakfasts, 7 lunches and 4 dinners."
+includes_es:
+  - "Guía durante el recorrido."
+  - "Transporte y traslados programados."
+  - "Traslados de llegada y salida al aeropuerto."
+  - "Hospedaje."
+  - "Alimentación indicada."
+  - "Actividades y experiencias programadas."
+  - "Equipo y permisos correspondientes a las actividades."
+  - "Bicicletas."
+  - "Vehículo de apoyo 4x4."
+includes_en:
+  - "Guide throughout the trip."
+  - "Scheduled transportation and transfers."
+  - "Airport arrival and departure transfers."
+  - "Lodging."
+  - "Meals as indicated."
+  - "Scheduled activities and experiences."
+  - "Equipment and permits for the activities."
+  - "Bikes."
+  - "4x4 support vehicle."
+excludes_es:
+  - "Seguro de viaje."
+  - "Propinas."
+  - "Gastos personales."
+  - "Trámites de visa."
+  - "Alimentación adicional a la indicada."
+excludes_en:
+  - "Travel insurance."
+  - "Tips."
+  - "Personal expenses."
+  - "Visa arrangements."
+  - "Additional meals beyond those indicated."
+---

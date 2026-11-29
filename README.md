@@ -26,19 +26,26 @@ Requiere Node 20 o superior.
 | Fotos | `src/assets/img/` |
 
 ### Agregar o editar un tour
-Copiá cualquier archivo de `src/content/tours/` y cambiá el nombre (el nombre del archivo es la URL: `pacuare.md` → `/tours/pacuare` y `/en/tours/pacuare`). Campos:
+Copiá cualquier archivo de `src/content/tours/` y cambiá el nombre (el nombre del archivo es la URL: `wild-trek.md` → `/tours/wild-trek` y `/en/tours/wild-trek`). Para quitar un tour, borrá su archivo. Campos:
 
 ```yaml
 title_es / title_en
+subtitle_es / subtitle_en          # opcional
 category: hike | bike | raft | camino
-kind: day | weekend | multi        # define el filtro de la página de inicio
-duration_es / duration_en
-level: 1 | 2 | 3                   # Fácil / Moderado / Exigente
+kind: day | weekend | multi        # los filtros solo aparecen si hay más de un tipo
+duration_es / duration_en          # "11 días / 10 noches"
+facts: [{ label_es, label_en, value }]   # datos rápidos: días de aventura, distancia...
+price_usd: 2875                    # precio por persona, opcional
 image: "archivo.jpeg"              # nombre de un archivo de src/assets/img/
-summary_es / summary_en
-itinerary: [{ time_es, time_en, text_es, text_en }]
-includes_es / includes_en / bring_es / bring_en   # qué incluye, qué llevar
-price: "USD 120"                   # opcional; si no existe no se muestra
+summary_es / summary_en            # descripción corta de la tarjeta
+highlights_es / highlights_en      # experiencias del recorrido (lista)
+lodging_es / lodging_en            # alojamiento (texto)
+meals_es / meals_en                # alimentación incluida (texto)
+includes_es / includes_en          # incluye (lista)
+excludes_es / excludes_en          # no incluye (lista)
+bring_es / bring_en                # qué llevar (lista, opcional)
+itinerary: [{ time_es, time_en, text_es, text_en }]   # opcional, día por día
+level: 1 | 2 | 3                   # opcional
 featured: true                     # opcional
 order: 1                           # orden en la cuadrícula
 ```
@@ -91,12 +98,12 @@ En Netlify/Vercel el dominio por defecto es `realcostaricaexperiences.com`; si p
 Ver la lista al final de este archivo.
 
 ### Lista de pendientes
-- [ ] Itinerarios reales de cada tour (los actuales son de ejemplo, marcados con `TODO confirmar`)
-- [ ] "Qué incluye" y "Qué llevar" reales por tour (también de ejemplo)
-- [ ] Precios (campo `price`, opcional)
-- [ ] Etapas detalladas del Camino de Costa Rica (hoy hay 3 tramos)
-- [ ] Videos para la galería (MP4 o enlaces de YouTube)
-- [ ] Fotos de bicicleta (el tour de cafetales reutiliza la foto del camino)
+- [ ] Fotos originales de Jeffry, Ariela, la pareja y las de bicicleta (hoy son recortes de capturas de WhatsApp: `fundadores`, `jeffry`, `ariela`, `bicicleta`, `bici-tour` en `src/assets/img/`)
+- [ ] Video del bote (0:32) para la galería, en MP4 sin audio
+- [ ] Revisar las traducciones al inglés de tours, nosotros y contacto (las hizo Claude; el cliente solo envió inglés de las actividades y "No incluye")
+- [ ] Itinerario día por día de cada tour (campo `itinerary`, opcional)
+- [ ] Confirmar si el "Camino de Costa Rica" y el hero siguen, o si el Wild Trek lo reemplaza
+- [ ] Fotos finales de las tarjetas de Wild Trek y Caribbean Roots (hoy usan fotos de la galería)
 - [ ] Usuario real de TikTok (`src/lib/site.ts`, hoy `@realcostaricaexperiences`)
 - [ ] Crear la clave de Web3Forms y configurar `PUBLIC_FORM_KEY`
 - [ ] Revisar los textos alternativos de las fotos en `src/content/gallery.json`

@@ -1,0 +1,46 @@
+---
+import type { LocTour } from '../lib/tours';
+const { tour, ui } = Astro.props as { tour: LocTour; ui: any };
+---
+{tour.highlights.length > 0 && (
+  <section class="tsec">
+    <h4>{ui.highlights}</h4>
+    <ul class="ticks">{tour.highlights.map((i) => <li>{i}</li>)}</ul>
+  </section>
+)}
+{tour.lodging && (
+  <section class="tsec">
+    <h4>{ui.lodging}</h4>
+    <p>{tour.lodging}</p>
+  </section>
+)}
+{tour.meals && (
+  <section class="tsec">
+    <h4>{ui.meals}</h4>
+    <p>{tour.meals}</p>
+  </section>
+)}
+{tour.includes.length > 0 && (
+  <section class="tsec">
+    <h4>{ui.includes}</h4>
+    <ul class="ticks">{tour.includes.map((i) => <li>{i}</li>)}</ul>
+  </section>
+)}
+{tour.excludes.length > 0 && (
+  <section class="tsec">
+    <h4>{ui.excludes}</h4>
+    <ul class="ticks ticks--x">{tour.excludes.map((i) => <li>{i}</li>)}</ul>
+  </section>
+)}
+{tour.bring.length > 0 && (
+  <section class="tsec">
+    <h4>{ui.bring}</h4>
+    <ul class="ticks">{tour.bring.map((i) => <li>{i}</li>)}</ul>
+  </section>
+)}
+{tour.itinerary.length > 0 && (
+  <section class="tsec">
+    <h4>{ui.itinerary}</h4>
+    {tour.itinerary.map((s) => <div class="step"><b>{s.time}</b><span>{s.text}</span></div>)}
+  </section>
+)}

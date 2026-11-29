@@ -1,5 +1,6 @@
 ---
 import Photo from './Photo.astro';
+import TourSections from './TourSections.astro';
 import { getTours, localize } from '../lib/tours';
 import { url, waLink, type Lang } from '../lib/site';
 import { t } from '../i18n/ui';
@@ -7,7 +8,10 @@ import { t } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const ui = t(lang);
 const tours = (await getTours()).map((e) => localize(e, lang));
-const kinds = ['all', 'day', 'weekend', 'multi'] as const;
+const kindOrder = ['day', 'weekend', 'multi'] as const;
+// Los filtros solo aparecen si hay más de un tipo de tour (hoy solo hay "varios días")
+const presentKinds = kindOrder.filter((k) => tours.some((x) => x.kind === k));
+const showFilters = presentKinds.length > 1;
 ---
 <section id="tours" class="section reveal" data-tours>
   <div class="tours-head">
@@ -15,15 +19,18 @@ const kinds = ['all', 'day', 'weekend', 'multi'] as const;
       <h2 class="h2">{ui.toursTitle}</h2>
       <p class="sub">{ui.toursSub}</p>
     </div>
-    <div class="filters" role="group" aria-label={ui.kindsLabel}>
-      {kinds.map((k) => <button type="button" data-filter={k} aria-pressed={k === 'all' ? 'true' : 'false'}>{ui.kinds[k]}</button>)}
-    </div>
+    {showFilters && (
+      <div class="filters" role="group" aria-label={ui.kindsLabel}>
+        <button type="button" data-filter="all" aria-pressed="true">{ui.kinds.all}</button>
+        {presentKinds.map((k) => <button type="button" data-filter={k} aria-pressed="false">{ui.kinds[k]}</button>)}
+      </div>
+    )}
   </div>
 
   <div class="tours-grid">
     {tours.map((x) => (
       <button type="button" class="tour-card" data-tour={x.slug} data-kind={x.kind} aria-haspopup="dialog">
-        <Photo as="span" name={x.image} sizes="(min-width: 1320px) 300px, (min-width: 640px) 33vw, 100vw" widths={[400, 640, 900]} />
+        <Photo as="span" name={x.image} sizes="(min-width: 1320px) 420px, (min-width: 700px) 33vw, 100vw" widths={[480, 720, 1000]} />
         <span class="tour-card__shade"></span>
         <span class="tour-card__chips">
           <span class="chip chip--white">{ui.cats[x.category]}</span>
@@ -31,8 +38,12 @@ const kinds = ['all', 'day', 'weekend', 'multi'] as const;
         </span>
         <span class="tour-card__body">
           <span class="tour-card__title" style="display:block">{x.title}</span>
+          {x.subtitle && <span class="tour-card__subtitle" style="display:block">{x.subtitle}</span>}
           <span class="tour-card__sum" style="display:block">{x.summary}</span>
-          <span class="tour-card__more">{ui.seeIt}</span>
+          <span class="tour-card__foot">
+            <span class="tour-card__more">{ui.seeIt}</span>
+            {x.price && <span class="tour-card__price">{x.price} <small>{ui.perPerson}</small></span>}
+          </span>
         </span>
       </button>
     ))}
@@ -44,13 +55,19 @@ const kinds = ['all', 'day', 'weekend', 'multi'] as const;
         <Photo name={x.image} class="tour-dialog__img" sizes="(min-width: 820px) 410px, 100vw" widths={[480, 820]} />
         <div class="tour-detail">
           <div class="tour-detail__top">
-            <span class="chip chip--sun">{x.duration} · {ui.levels[x.level]}</span>
+            <span class="chip chip--sun">{x.duration}</span>
             <button type="button" class="x-btn" aria-label={ui.close} data-close>×</button>
           </div>
           <h3>{x.title}</h3>
+          {x.subtitle && <p class="tour-detail__subtitle">{x.subtitle}</p>}
           <p class="tour-detail__sum">{x.summary}</p>
-          <div class="steps-title">{ui.itinerary}</div>
-          {x.itinerary.map((s) => <div class="step"><b>{s.time}</b><span>{s.text}</span></div>)}
+          {(x.facts.length > 0 || x.price) && (
+            <dl class="facts">
+              {x.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+              {x.price && <div class="facts__price"><dt>{ui.price}</dt><dd>{x.price} <small>{ui.perPerson}</small></dd></div>}
+            </dl>
+          )}
+          <TourSections tour={x} ui={ui} />
           <div class="tour-detail__actions">
             <a class="btn btn--ink" href={waLink(ui.waTour(x.title))} target="_blank" rel="noopener">{ui.book}</a>
             <a class="btn btn--soft" href={url(lang, `tours/${x.slug}`)}>{ui.seeTour}</a>
