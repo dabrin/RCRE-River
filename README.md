@@ -98,8 +98,8 @@ En Netlify/Vercel el dominio por defecto es `realcostaricaexperiences.com`; si p
 Ver la lista al final de este archivo.
 
 ### Lista de pendientes
-- [ ] Fotos originales de Jeffry, Ariela, la pareja y las de bicicleta (hoy son recortes de capturas de WhatsApp: `fundadores`, `jeffry`, `ariela`, `bicicleta`, `bici-tour` en `src/assets/img/`)
-- [ ] Video del bote (0:32) para la galería, en MP4 sin audio
+- [ ] Fotos originales de Jeffry, Ariela, la pareja y las de bicicleta (hoy son recortes de capturas de WhatsApp: `fundadores`, `jeffry`, `ariela`, `bicicleta` en `src/assets/img/`)
+- [ ] Video final de la galería (hoy: el del bote enviado por WhatsApp, `public/videos/rio-bote.mp4`)
 - [ ] Revisar las traducciones al inglés de tours, nosotros y contacto (las hizo Claude; el cliente solo envió inglés de las actividades y "No incluye")
 - [ ] Itinerario día por día de cada tour (campo `itinerary`, opcional)
 - [ ] Confirmar si el "Camino de Costa Rica" y el hero siguen, o si el Wild Trek lo reemplaza

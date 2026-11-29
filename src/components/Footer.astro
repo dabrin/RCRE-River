@@ -15,5 +15,8 @@ const ui = t(lang);
     <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
     <a href={`tel:${SITE.phone.replace(/[^+\d]/g, '')}`}>{SITE.phone}</a>
   </div>
-  <span>© {new Date().getFullYear()} · {ui.rights}</span>
+  <span class="footer__legal">
+    <span>© {new Date().getFullYear()} · {ui.rights}</span>
+    <span>by <a href="https://brinzasolutions.com" target="_blank" rel="noopener">Brinza Solutions</a></span>
+  </span>
 </footer>

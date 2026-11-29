@@ -1,12 +1,10 @@
 [
   {
     "type": "video",
-    "pending": true,
-    "poster": "rafting-canon.jpeg",
-    "alt_es": "Video de nuestras salidas (próximamente)",
-    "alt_en": "Video from our trips (coming soon)",
-    "size": "big",
-    "_todo": "Reemplazar con \"src\": \"/videos/archivo.mp4\" o \"youtube\": \"ID_DEL_VIDEO\""
+    "src": "/videos/rio-bote.mp4",
+    "alt_es": "Video de una salida en bote por el río",
+    "alt_en": "Video of a boat trip on the river",
+    "size": "big"
   },
   {
     "type": "image",

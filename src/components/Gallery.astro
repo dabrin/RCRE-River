@@ -17,7 +17,7 @@ type Item = {
 const items = await Promise.all(
   (gallery as Item[]).map(async (g) => {
     const alt = lang === 'es' ? g.alt_es : g.alt_en;
-    const thumb = g.image ?? g.poster!;
+    const thumb = g.image ?? g.poster;
     const playable = g.type === 'video' && !g.pending && !!(g.src || g.youtube);
     const full = g.type === 'image' ? (await getImage({ src: getImg(g.image!), width: 1800, format: 'webp' })).src : '';
     return {
@@ -34,7 +34,9 @@ const items = await Promise.all(
   <p class="sub">{ui.galSub}</p>
   <div class="gallery">
     {items.map((g, i) => {
-      const photo = <Picture src={getImg(g.thumb)} alt={g.type === 'image' ? g.alt : ''} formats={['avif', 'webp']} widths={[240, 480, 800]} sizes={g.sizes} loading="lazy" decoding="async" />;
+      const photo = g.thumb
+        ? <Picture src={getImg(g.thumb)} alt={g.type === 'image' ? g.alt : ''} formats={['avif', 'webp']} widths={[240, 480, 800]} sizes={g.sizes} loading="lazy" decoding="async" />
+        : <video class="gal__thumb" src={`${g.src}#t=0.5`} muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>;
       return g.type === 'video' && !g.playable ? (
         <div class={`gal gal--pending ${g.cls}`} role="img" aria-label={g.alt}>
           {photo}

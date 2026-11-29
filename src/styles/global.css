@@ -1590,3 +1590,28 @@ dialog::backdrop {
     display: grid;
   }
 }
+
+.gal__thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.footer__legal {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+}
+.footer__legal a {
+  color: var(--ink);
+  font-weight: 700;
+}
+@media (max-width: 700px) {
+  .footer__legal {
+    text-align: left;
+  }
+}
