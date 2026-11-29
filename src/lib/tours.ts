@@ -39,14 +39,3 @@ export function localize(entry: TourEntry, lang: Lang) {
 }
 export type LocTour = ReturnType<typeof localize>;
 
-export async function getCamino(lang: Lang) {
-  const all = (await getCollection('camino')).sort((a, b) => a.data.order - b.data.order);
-  return all.map((e) => ({
-    n: e.data.n,
-    name: e.data[`name_${lang}`],
-    range: e.data[`range_${lang}`],
-    text: e.data[`text_${lang}`],
-    stages: e.data.stages,
-    color: e.data.color,
-  }));
-}

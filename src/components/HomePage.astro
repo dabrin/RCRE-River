@@ -6,12 +6,9 @@ import Gallery from '../components/Gallery.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { SITE, url, waLink, type Lang } from '../lib/site';
 import { t } from '../i18n/ui';
-import { getCamino } from '../lib/tours';
 
 const { lang } = Astro.props as { lang: Lang };
 const ui = t(lang);
-const camino = await getCamino(lang);
-const waCamino = lang === 'es' ? 'Hola, quiero consultar fechas del Camino de Costa Rica' : 'Hi, I would like to ask about Camino de Costa Rica dates';
 const agency = {
   '@context': 'https://schema.org',
   '@type': 'TravelAgency',
@@ -37,8 +34,8 @@ const agency = {
         <h1>{ui.heroTitle}</h1>
         <p>{ui.heroSub}</p>
         <div class="hero__cta">
-          <a class="btn btn--sun" href="#tours">{ui.ctaTours}</a>
-          <a class="btn btn--white" href={waLink(ui.waText)} target="_blank" rel="noopener">{ui.ctaWa}</a>
+          <a class="btn btn--sun" href="#experiencias">{ui.ctaTours}</a>
+          <a class="btn btn--white" href="#disena">{ui.ctaPlan}</a>
         </div>
       </div>
     </div>
@@ -46,10 +43,7 @@ const agency = {
       <Photo name="perezoso" alt="" eager sizes="(min-width: 900px) 33vw, 100vw" widths={[480, 800, 1000]} />
       <div class="hero__row">
         <Photo name="rana" alt="" sizes="(min-width: 900px) 16vw, 50vw" widths={[320, 640]} />
-        <a class="hero__camino" href="#camino">
-          <small>{ui.caminoEyebrow}</small>
-          <strong>{ui.caminoTitle} →</strong>
-        </a>
+        <Photo name="caminata-selva" alt="" sizes="(min-width: 900px) 16vw, 50vw" widths={[320, 640]} />
       </div>
     </div>
   </section>
@@ -70,33 +64,6 @@ const agency = {
   </section>
 
   <ToursSection lang={lang} />
-
-  <section id="camino" class="camino reveal">
-    <div class="camino__box">
-      <div class="camino__text">
-        <span class="chip chip--eyebrow">{ui.caminoEyebrow}</span>
-        <h2>{ui.caminoTitle}</h2>
-        <p>{ui.caminoTxt}</p>
-        <ul class="progress" aria-hidden="true">
-          {camino.map((c) => <li style={`flex:${c.stages};background:${c.color}`}></li>)}
-        </ul>
-        <div class="progress-labels"><span>{ui.caribe}</span><span>{ui.pacifico}</span></div>
-        <ol class="stages">
-          {camino.map((s) => (
-            <li class="stage">
-              <span class="stage__n">{s.n}</span>
-              <div>
-                <div class="stage__name">{s.name} · <span>{s.range}</span></div>
-                <div class="stage__txt">{s.text}</div>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <a class="btn btn--sun" href={waLink(waCamino)} target="_blank" rel="noopener">{ui.caminoCta}</a>
-      </div>
-      <Photo class="camino__photo" name="caminata-selva" sizes="(min-width: 900px) 50vw, 100vw" widths={[640, 960, 1280]} />
-    </div>
-  </section>
 
   <section id="nosotros" class="section reveal">
     <div class="about">

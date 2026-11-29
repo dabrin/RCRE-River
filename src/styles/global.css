@@ -431,33 +431,6 @@ body.lock {
   flex: 1;
   border-radius: var(--r-block);
 }
-.hero__camino {
-  flex: 1;
-  border-radius: var(--r-block);
-  background: var(--ink);
-  color: var(--bg);
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-decoration: none;
-  transition: transform 0.15s ease;
-}
-.hero__camino:hover {
-  color: var(--bg);
-  transform: translateY(-2px);
-}
-.hero__camino small {
-  font-size: 14px;
-  font-weight: 500;
-  opacity: 0.75;
-}
-.hero__camino strong {
-  font-weight: 800;
-  font-size: 24px;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
 
 /* ===== Secciones ===== */
 .section {
@@ -709,94 +682,6 @@ dialog::backdrop {
   color: var(--ink);
 }
 
-/* Camino */
-.camino {
-  padding: 96px var(--gutter) 0;
-}
-.camino__box {
-  background: var(--ink);
-  color: var(--bg);
-  border-radius: var(--r-block-xl);
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-}
-.camino__text {
-  padding: clamp(28px, 5vw, 64px);
-}
-.camino h2 {
-  margin: 18px 0 16px;
-  font-size: clamp(40px, 5.5vw, 72px);
-  letter-spacing: -0.035em;
-  line-height: 0.95;
-}
-.camino__text > p {
-  font-size: 18px;
-  line-height: 1.5;
-  opacity: 0.85;
-  max-width: 520px;
-  text-wrap: pretty;
-  margin: 0;
-}
-.progress {
-  display: flex;
-  gap: 6px;
-  margin: 32px 0 10px;
-  padding: 0;
-  list-style: none;
-}
-.progress li {
-  height: 10px;
-  border-radius: var(--r-pill);
-}
-.progress-labels {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  opacity: 0.7;
-  margin-bottom: 24px;
-}
-.stages {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.stage {
-  background: #ffffff12;
-  border-radius: var(--r-inner);
-  padding: 16px 18px;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 16px;
-  align-items: center;
-}
-.stage__n {
-  font-weight: 800;
-  font-size: 28px;
-  color: var(--sun);
-}
-.stage__name {
-  font-weight: 700;
-  font-size: 18px;
-}
-.stage__name span {
-  font-weight: 500;
-  opacity: 0.7;
-}
-.stage__txt {
-  font-size: 15px;
-  opacity: 0.8;
-  line-height: 1.4;
-}
-.camino__text .btn {
-  margin-top: 24px;
-}
-.camino__photo {
-  min-height: 420px;
-}
 
 /* Nosotros */
 .about {

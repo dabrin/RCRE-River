@@ -17,7 +17,7 @@ const tours = defineCollection({
     title_en: z.string(),
     subtitle_es: z.string().optional(),
     subtitle_en: z.string().optional(),
-    category: z.enum(['hike', 'bike', 'raft', 'camino']),
+    category: z.enum(['hike', 'bike', 'raft']),
     kind: z.enum(['day', 'weekend', 'multi']),
     duration_es: z.string(),
     duration_en: z.string(),
@@ -48,21 +48,4 @@ const tours = defineCollection({
   }),
 });
 
-const camino = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/camino' }),
-  schema: z.object({
-    order: z.number(),
-    n: z.string(),
-    name_es: z.string(),
-    name_en: z.string(),
-    range_es: z.string(),
-    range_en: z.string(),
-    text_es: z.string(),
-    text_en: z.string(),
-    /** Cantidad de etapas del tramo (define el ancho en la barra de progreso) */
-    stages: z.number(),
-    color: z.string(),
-  }),
-});
-
-export const collections = { tours, camino };
+export const collections = { tours };

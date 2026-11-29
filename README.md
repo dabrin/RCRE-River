@@ -18,7 +18,6 @@ Requiere Node 20 o superior.
 | Qué | Dónde |
 |---|---|
 | Tours (uno por archivo) | `src/content/tours/*.md` |
-| Tramos del Camino de Costa Rica | `src/content/camino/*.md` |
 | Galería de fotos y videos | `src/content/gallery.json` |
 | Textos de la interfaz (ES/EN) | `src/i18n/ui.ts` |
 | Teléfono, correo, redes | `src/lib/site.ts` |
@@ -31,7 +30,7 @@ Copiá cualquier archivo de `src/content/tours/` y cambiá el nombre (el nombre 
 ```yaml
 title_es / title_en
 subtitle_es / subtitle_en          # opcional
-category: hike | bike | raft | camino
+category: hike | bike | raft
 kind: day | weekend | multi        # los filtros solo aparecen si hay más de un tipo
 duration_es / duration_en          # "11 días / 10 noches"
 facts: [{ label_es, label_en, value }]   # datos rápidos: días de aventura, distancia...
@@ -102,7 +101,6 @@ Ver la lista al final de este archivo.
 - [ ] Video final de la galería (hoy: el del bote enviado por WhatsApp, `public/videos/rio-bote.mp4`)
 - [ ] Revisar las traducciones al inglés de tours, nosotros y contacto (las hizo Claude; el cliente solo envió inglés de las actividades y "No incluye")
 - [ ] Itinerario día por día de cada tour (campo `itinerary`, opcional)
-- [ ] Confirmar si el "Camino de Costa Rica" y el hero siguen, o si el Wild Trek lo reemplaza
 - [ ] Fotos finales de las tarjetas de Wild Trek y Caribbean Roots (hoy usan fotos de la galería)
 - [ ] Usuario real de TikTok (`src/lib/site.ts`, hoy `@realcostaricaexperiences`)
 - [ ] Crear la clave de Web3Forms y configurar `PUBLIC_FORM_KEY`
