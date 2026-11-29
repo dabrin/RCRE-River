@@ -10,8 +10,10 @@ const { lang, altPath } = Astro.props;
 const ui = t(lang);
 const home = url(lang);
 const links = [
+  ['top', ui.nav.home],
+  ['experiencias', ui.nav.experiences],
   ['tours', ui.nav.tours],
-  ['camino', ui.nav.camino],
+  ['disena', ui.nav.design],
   ['nosotros', ui.nav.about],
   ['galeria', ui.nav.gallery],
   ['contacto', ui.nav.contact],
@@ -69,5 +71,5 @@ const links = [
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
-  matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches && !panel.hidden) setOpen(false); });
+  matchMedia('(min-width: 1101px)').addEventListener('change', (m) => { if (m.matches && !panel.hidden) setOpen(false); });
 </script>

@@ -1569,3 +1569,24 @@ dialog::backdrop {
     min-height: 480px;
   }
 }
+
+/* Menú de 7 ítems: pasa a hamburguesa por debajo de 1100px */
+.nav__links {
+  gap: 0;
+  font-size: 14.5px;
+}
+@media (max-width: 1100px) {
+  .nav {
+    padding-left: 20px;
+  }
+  .nav__links,
+  .nav > .lang {
+    display: none;
+  }
+  .nav__spacer {
+    display: block;
+  }
+  .nav__burger {
+    display: grid;
+  }
+}

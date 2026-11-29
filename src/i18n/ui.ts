@@ -13,7 +13,7 @@ export const ui = {
     menu: 'Menú',
     closeMenu: 'Cerrar menú',
     langLabel: 'Idioma',
-    nav: { tours: 'Aventuras', camino: 'Camino de Costa Rica', about: 'Nosotros', gallery: 'Galería', contact: 'Contacto' },
+    nav: { home: 'Inicio', experiences: 'Experiencias', tours: 'Viajes de varios días', design: 'Diseña tu aventura', about: 'Nosotros', gallery: 'Galería', contact: 'Contacto' },
     eyebrow: 'Caminando · Pedaleando · Remando',
     heroTitle: 'Recorré la Costa Rica real',
     heroSub:
@@ -158,7 +158,7 @@ export const ui = {
     menu: 'Menu',
     closeMenu: 'Close menu',
     langLabel: 'Language',
-    nav: { tours: 'Adventures', camino: 'Camino de Costa Rica', about: 'About us', gallery: 'Gallery', contact: 'Contact' },
+    nav: { home: 'Home', experiences: 'Experiences', tours: 'Multi-Day Adventures', design: 'Create Your Adventure', about: 'About Us', gallery: 'Gallery', contact: 'Contact' },
     eyebrow: 'Hiking · Biking · Rafting',
     heroTitle: 'Experience the real Costa Rica',
     heroSub:
@@ -250,7 +250,7 @@ export const ui = {
       ],
     },
     design: {
-      title: 'Design your adventure',
+      title: 'Create Your Adventure',
       sub: 'Your trip, your way.',
       txt: [
         'Are there places you dream of seeing or experiences you’d love to have in Costa Rica?',
