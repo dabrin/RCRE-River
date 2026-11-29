@@ -52,7 +52,7 @@ const showFilters = presentKinds.length > 1;
   {tours.map((x) => (
     <div hidden id={`tpl-${x.slug}`}>
       <div class="tour-dialog__box">
-        <Photo name={x.image} class="tour-dialog__img" sizes="(min-width: 820px) 410px, 100vw" widths={[480, 820]} />
+        <Photo name={x.image} class="tour-dialog__img" sizes="(min-width: 820px) 410px, 100vw" widths={[640, 960, 1400]} />
         <div class="tour-detail">
           <div class="tour-detail__top">
             <span class="chip chip--sun">{x.duration}</span>

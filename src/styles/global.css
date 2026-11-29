@@ -1615,3 +1615,21 @@ dialog::backdrop {
     text-align: left;
   }
 }
+
+/* Modal de tour: la foto queda fija a la vista mientras se desplaza el texto */
+.tour-dialog__img {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: min(90vh, 760px);
+  min-height: 0;
+}
+.tour-dialog__img img {
+  object-position: 50% 60%;
+}
+@media (max-width: 700px) {
+  .tour-dialog__img {
+    position: relative;
+    height: 260px;
+  }
+}
